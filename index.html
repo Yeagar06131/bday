@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday 🎂</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ff4e75, #ff9eb5);
+      overflow: hidden;
+      text-align: center;
+      color: white;
+    }
+
+    h1 {
+      margin-top: 80px;
+      font-size: 3rem;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    p {
+      font-size: 1.5rem;
+      margin-top: 10px;
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      color: pink;
+      font-size: 20px;
+      animation: float 6s infinite ease-in;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(100vh);
+        opacity: 0;
+      }
+      50% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-10vh);
+        opacity: 0;
+      }
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    .cats {
+      margin-top: 40px;
+    }
+
+    img {
+      width: 200px;
+      border-radius: 15px;
+      margin: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    button {
+      margin-top: 30px;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 25px;
+      background: white;
+      color: #ff4e75;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ffe6ec;
+    }
+
+    #hiddenMessage {
+      display: none;
+      margin-top: 20px;
+      font-size: 1.3rem;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>🎉 Happy Bday Vaidehi 💖</h1>
+  <p>Someone clearly went out of their way for you...</p>
+
+  <button onclick="reveal()">Click for Surprise 🐾</button>
+
+  <p id="hiddenMessage">
+    You deserve all the happiness, chaos, and cute cat energy today 🐱💗<br>
+    Hope your day is as amazing as you are ✨
+  </p>
+
+  <div class="cats">
+    <img src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif">
+    <img src="https://media.giphy.com/media/mlvseq9yvZhba/giphy.gif">
+    <img src="https://media.giphy.com/media/13borq7Zo2kulO/giphy.gif">
+  </div>
+</div>
+
+<script>
+  function reveal() {
+    document.getElementById("hiddenMessage").style.display = "block";
+  }
+
+  // Generate floating hearts
+  for (let i = 0; i < 30; i++) {
+    let heart = document.createElement("div");
+    heart.innerHTML = "❤";
+    heart.classList.add("heart");
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(heart);
+  }
+</script>
+
+</body>
+</html>
